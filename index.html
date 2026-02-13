@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 350px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    #message {
+      margin-top: 15px;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>For You 💖</h1>
+  <p>Click the button</p>
+  <button onclick="startTyping()">Open my heart 💌</button>
+  <div id="message"></div>
+</div>
+
+<script>
+const text = `I don’t know where to start, but I’ll start with the truth.
+
+First. I’m not writing this to pressure you or make things awkward. I just didn’t want to keep this feeling locked inside me anymore. You deserve honesty, and I deserve the courage to finally say it.. I know I said that I respect our friendship pero dang it it's time to say it no more secrets..
+
+Eulyza, alam ko na matagal mo nang alam na gusto kita. It’s almost 3 years already since the day I started liking you. I know it’s already obvious, but I kept telling myself to stay quiet… to just let it pass. ⊙﹏⊙
+
+But somehow, every time I see you or think about you, my heart forgets how to be calm.
+
+You don’t even have to do anything special. The way you smile, the way you talk, the way you exist… it’s enough to make my ordinary days feel lighter. And maybe you don’t notice it, but you’ve become someone important to me without even trying.
+
+Honestly, I was even scared to talk to you. Not because of fear, but because I liked you so much that I knew if I spoke, I might stutter… and that would be embarrassing. (≧▽≦)
+
+And you might ask, “Why me?”
+Why like me if I’m nonchalant and we don’t even talk that much? ◕‿◕｡
+
+Maybe I liked you because you’re different in your own way. I like you for who you are, even with your flaws. You managed to get my attention without even trying.
+
+Eulyza, I know I might not be the perfect guy for you. Not that handsome, not that smart, not that rich. I’m just a normal guy living a normal life hahahaha.
+
+Pero finally, since you already know the truth about what I feel for you…
+May I court you? Pwede ba kitang ligawan? (ayieee whahahahaha) (≧▽≦)
+
+If you give me a chance, I promise I’ll do my best to be a good boyfriend.
+(shocks serious si guy? omg wahahah boyfriend agad behh kalma hahaha)
+
+But seriously, if you give me a chance, I promise I won’t waste it. I’ll do my best for you.
+
+And if hindi pa talaga pwede, tell me… and I’ll wait for you.
+I’ll wait until the day na pwede na akong manligaw.
+
+If you don’t feel the same, I understand. Truly. What matters most to me is that you stay happy, even if that happiness doesn’t include me the way I hoped.
+
+No matter what your answer is, thank you for being the person who made me brave enough to write this.
+
+(≧▽≦)`;
+
+let i = 0;
+let typingStarted = false;
+
+function startTyping() {
+  if (typingStarted) return;
+  typingStarted = true;
+  document.getElementById("message").innerHTML = "";
+  typeWriter();
+}
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35); // change speed here (20 = faster, 60 = slower)
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
